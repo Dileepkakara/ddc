@@ -72,12 +72,16 @@ footer{border-top:1px solid var(--line);padding:56px 0 24px;background:var(--sur
   #burger[aria-expanded="true"] .burger-lines span:first-child{transform:translateY(7px) rotate(45deg)}
   #burger[aria-expanded="true"] .burger-lines span:nth-child(2){opacity:0}
   #burger[aria-expanded="true"] .burger-lines span:last-child{transform:translateY(-7px) rotate(-45deg)}
-  .links{display:none;position:absolute;top:calc(100% + 9px);left:0;right:0;margin:0;padding:12px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-3);flex-direction:column;align-items:stretch;gap:3px;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+  .links{display:none;position:absolute;top:calc(100% + 9px);left:0;right:0;margin:0;padding:12px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-3);flex-direction:column;align-items:stretch;gap:3px;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-x:hidden;overflow-y:hidden}
   .links.open{display:flex}
   .links>a,.links>button{width:100%;min-height:46px;flex-shrink:0;justify-content:space-between;padding:11px 13px;border-radius:11px;text-align:left;font-size:1rem}
-  #mega{position:static;display:grid;flex:0 0 auto;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;gap:0;width:100%;max-height:none;margin:0;padding:0;overflow:hidden;border:0;border-radius:0;background:transparent;box-shadow:none;opacity:1;visibility:hidden;transform:none;transition:grid-template-rows .25s ease,visibility 0s linear .25s}
-  #mega.open{grid-template-rows:1fr;padding:0 0 4px;visibility:visible;transition:grid-template-rows .25s ease,visibility 0s}
-  #list{min-height:0;overflow:hidden;grid-template-columns:minmax(0,1fr);gap:3px;padding:4px 0 0 9px;border-left:2px solid color-mix(in srgb,var(--accent) 25%,var(--line));transition:padding .25s,border-color .25s}
+  #mega{position:static;display:block;flex:0 0 auto;max-height:0;width:100%;margin:0;padding:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c5ccc8 transparent;border:0;border-radius:0;background:transparent;box-shadow:none;opacity:1;visibility:hidden;transform:none;transition:max-height .25s ease,visibility 0s linear .25s}
+  #mega.open{max-height:calc(100vh - 440px);max-height:calc(100dvh - 440px);padding:0 0 4px;visibility:visible;transition:max-height .25s ease,visibility 0s}
+  #mega::-webkit-scrollbar{width:5px}
+  #mega::-webkit-scrollbar-track{background:transparent}
+  #mega::-webkit-scrollbar-thumb{background:#c5ccc8;border-radius:999px}
+  #mega::-webkit-scrollbar-thumb:hover{background:#aeb8b3}
+  #list{min-height:0;overflow:visible;grid-template-columns:minmax(0,1fr);gap:3px;padding:4px 0 8px 9px;border-left:2px solid color-mix(in srgb,var(--accent) 25%,var(--line));transition:padding .25s,border-color .25s}
   #mega:not(.open) #list{padding-top:0;border-left-color:transparent}
   #list a{min-width:0;align-items:flex-start;gap:11px;padding:10px;border:1px solid var(--line);border-radius:12px}
   #list a svg{width:23px;height:23px;margin-top:2px}
@@ -89,6 +93,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 24px;background:var(--sur
   .cols{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr;gap:22px}.steps:before,.steps:after{display:none}
 }
 @media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}section{padding:64px 0}.service-intro,.industry-intro{margin-top:-22px;margin-bottom:26px}.hero{padding-top:126px;padding-bottom:62px}.hero h1{font-size:clamp(2.625rem,10vw,4rem);letter-spacing:-.07em}.hero .btns{margin-top:24px}.hero .btns .btn{flex:1 1 100%;justify-content:center}.card{padding:21px}.cols{grid-template-columns:1fr}header{top:8px}nav{padding:8px 10px 8px 14px;border-radius:15px}.logo{max-width:170px;font-size:.78rem}.logo.brand{max-width:180px}.brand-mark{width:34px;height:34px}.brand-wordmark strong{font-size:.6rem}.links{max-height:calc(100vh - 82px);max-height:calc(100dvh - 82px)}}
+@media(max-width:560px){#mega.open{max-height:calc(100vh - 420px);max-height:calc(100dvh - 420px)}}
 @media(max-width:360px){.w{width:calc(100% - 28px)}h1{font-size:clamp(2rem,10vw,2.4rem)}#list a{gap:8px;padding:9px}.logo{max-width:150px}}
 @media(max-width:900px){.industry-card{min-height:225px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#cards .rv,#inds .rv{transform:none!important}}
