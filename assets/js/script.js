@@ -1,5 +1,5 @@
 
-const LOGO_SRC='',EMAIL='';
+const LOGO_SRC='';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/><circle class="icon-accent" cx="19" cy="5" r="1.25"/></svg>`;
 const S=[
@@ -27,7 +27,6 @@ $('#fs').innerHTML=S.map(s=>`<a href="#services">${s[0]}</a>`).join('');
 $('#fi').innerHTML=I.map(i=>`<a href="#industries">${i[0]}</a>`).join('');
 $('#steps').innerHTML=['Discover|Learn the goal','Strategize|Plan the route','Design|Shape the experience','Develop|Build in stages','Validate|Test and refine','Launch|Release with care','Evolve|Improve over time'].map((x,n)=>{const[a,b]=x.split('|');return`<div class="step"><b>0${n+1} ${a}</b><small>${b}</small></div>`}).join('');
 if(LOGO_SRC)$$('.logo').forEach(a=>a.innerHTML=`<img src="${LOGO_SRC}" alt="Double Digit Consulting">`);
-if(EMAIL)$('#start').href='mailto:'+EMAIL;
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.12});
 $$('.rv,#steps').forEach(e=>io.observe(e));
@@ -44,7 +43,10 @@ const set=o=>{mega.classList.toggle('open',o);svc.setAttribute('aria-expanded',o
 const menu=o=>{links.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close navigation':'Open navigation')};
 let t,h=0;
 svc.onclick=()=>set(wide.matches&&Date.now()-h<400?true:!mega.classList.contains('open'));
-[svc,mega].forEach(e=>{e.onmouseenter=()=>{if(wide.matches){clearTimeout(t);h=Date.now();set(true)}};e.onmouseleave=()=>{if(wide.matches)t=setTimeout(()=>set(false),250)}});
+svc.onmouseenter=()=>{if(wide.matches){clearTimeout(t);h=Date.now();set(true)}};
+svc.onmouseleave=()=>{if(wide.matches)t=setTimeout(()=>set(false),400)};
+mega.onmouseenter=()=>{if(wide.matches)clearTimeout(t)};
+mega.onmouseleave=()=>{if(wide.matches)t=setTimeout(()=>set(false),400)};
 bg.onclick=()=>menu(!links.classList.contains('open'));
 $$('nav a').forEach(a=>a.addEventListener('click',()=>{set(false);menu(false)}));
 addEventListener('keydown',e=>{if(e.key==='Escape'){const wasOpen=links.classList.contains('open');set(false);menu(false);if(wasOpen&&!wide.matches)bg.focus()}});
