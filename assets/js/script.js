@@ -99,7 +99,7 @@ enquirySubmit.disabled=true;
 enquirySubmit.setAttribute('aria-busy','true');
 enquirySubmitLabel.textContent='PREPARING DRAFT...';
 window.setTimeout(()=>{
-enquiryDraft.href=`mailto:contact@doibledigit.in?subject=${subject}&body=${body}`;
+enquiryDraft.href=`mailto:contact@doubledigit.in?subject=${subject}&body=${body}`;
 enquiryDraft.hidden=false;
 enquiryFeedback.dataset.state='info';
 enquiryFeedback.textContent='Your email draft is ready. Nothing has been sent yet; open the draft to review and send it.';

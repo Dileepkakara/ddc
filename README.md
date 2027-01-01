@@ -37,4 +37,4 @@ The site supports light and dark themes. The selected theme is saved in `localSt
 
 ## Business enquiries
 
-The homepage enquiry form validates its fields and prepares a draft addressed to `contact@doibledigit.in` in the visitor's email application. There is no backend or delivery confirmation; visitors must review and send the draft themselves. To submit enquiries directly from the site, configure a real form or email service before deployment.
+The homepage enquiry form validates its fields and prepares a draft addressed to `contact@doubledigit.in` in the visitor's email application. There is no backend or delivery confirmation; visitors must review and send the draft themselves. To submit enquiries directly from the site, configure a real form or email service before deployment.
