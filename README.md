@@ -1,6 +1,6 @@
-# Double Digit Consulting
+# DOUBLE DIGIT
 
-Static, responsive website for Double Digit Consulting. No build step or backend is required.
+Static, responsive website for DOUBLE DIGIT. No build step is required.
 
 ## Project structure
 
@@ -34,3 +34,7 @@ GitHub Pages serves `index.html` directly from the repository root. Asset URLs a
 ## Themes
 
 The site supports light and dark themes. The selected theme is saved in `localStorage`; first-time visitors use their system color preference.
+
+## Business enquiries
+
+The homepage enquiry form validates its fields and prepares a draft addressed to `contact@doibledigit.in` in the visitor's email application. There is no backend or delivery confirmation; visitors must review and send the draft themselves. To submit enquiries directly from the site, configure a real form or email service before deployment.

@@ -26,7 +26,7 @@ $('#inds').innerHTML=I.map((i,n)=>`<article class="card industry-card rv"><div c
 $('#fs').innerHTML=S.map(s=>`<a href="#services">${s[0]}</a>`).join('');
 $('#fi').innerHTML=I.map(i=>`<a href="#industries">${i[0]}</a>`).join('');
 $('#steps').innerHTML=['Discover|Learn the goal','Strategize|Plan the route','Design|Shape the experience','Develop|Build in stages','Validate|Test and refine','Launch|Release with care','Evolve|Improve over time'].map((x,n)=>{const[a,b]=x.split('|');return`<div class="step"><b>0${n+1} ${a}</b><small>${b}</small></div>`}).join('');
-if(LOGO_SRC)$$('.logo').forEach(a=>a.innerHTML=`<img src="${LOGO_SRC}" alt="Double Digit Consulting">`);
+if(LOGO_SRC)$$('.logo').forEach(a=>a.innerHTML=`<img src="${LOGO_SRC}" alt="DOUBLE DIGIT">`);
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.12});
 $$('.rv,#steps').forEach(e=>io.observe(e));
@@ -57,3 +57,58 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const heroCopy=$('.hero-copy');
 if(!calm&&heroCopy){let frame;addEventListener('scroll',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>heroCopy.style.setProperty('--hero-shift',`${-Math.min(scrollY,420)*.05}px`))},{passive:true})}
 if(!calm)$$('.btn').forEach(b=>{b.onmousemove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.x-r.width/2)*.12}px,${(e.clientY-r.y-r.height/2)*.2}px)`};b.onmouseleave=()=>b.style.transform=''});
+const enquiryForm=$('#enquiry-form');
+if(enquiryForm){
+const enquiryFields=[$('#enquiry-name'),$('#enquiry-email'),$('#enquiry-service'),$('#enquiry-details')];
+const enquiryFeedback=$('#enquiry-feedback'),enquiryDraft=$('#enquiry-draft'),enquirySubmit=enquiryForm.querySelector('button[type="submit"]'),enquirySubmitLabel=enquirySubmit.querySelector('span');
+const validateEnquiryField=field=>{
+const value=field.value.trim();
+let message='';
+if(field.required&&!value)message=field.id==='enquiry-service'?'Choose a service.':'This field is required.';
+else if(field.type==='email'&&value&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value))message='Enter a valid work email address.';
+const error=$(`#${field.id}-error`);
+field.setAttribute('aria-invalid',String(Boolean(message)));
+error.textContent=message;
+return !message;
+};
+enquiryForm.addEventListener('input',event=>{
+if(!enquiryFields.includes(event.target))return;
+if(event.target.getAttribute('aria-invalid')==='true')validateEnquiryField(event.target);
+if(enquiryFeedback.dataset.state==='error'){enquiryFeedback.textContent='';enquiryFeedback.removeAttribute('data-state')}
+});
+enquiryForm.addEventListener('change',event=>{
+if(enquiryFields.includes(event.target)&&event.target.getAttribute('aria-invalid')==='true')validateEnquiryField(event.target);
+});
+enquiryForm.addEventListener('submit',event=>{
+event.preventDefault();
+enquiryDraft.hidden=true;
+enquiryDraft.removeAttribute('href');
+enquiryFeedback.textContent='';
+enquiryFeedback.removeAttribute('data-state');
+const invalidFields=enquiryFields.filter(field=>!validateEnquiryField(field));
+if(invalidFields.length){
+enquiryFeedback.dataset.state='error';
+enquiryFeedback.textContent='Please correct the highlighted fields before continuing.';
+invalidFields[0].focus();
+return;
+}
+const name=$('#enquiry-name').value.trim(),email=$('#enquiry-email').value.trim(),company=$('#enquiry-company').value.trim(),service=$('#enquiry-service').value,details=$('#enquiry-details').value.trim();
+const subject=encodeURIComponent(`Business enquiry - ${service}`);
+const body=encodeURIComponent(`Full Name: ${name}\nWork Email: ${email}\nCompany: ${company||'Not provided'}\nService: ${service}\n\nProject Details:\n${details}`);
+enquirySubmit.disabled=true;
+enquirySubmit.setAttribute('aria-busy','true');
+enquirySubmitLabel.textContent='PREPARING DRAFT...';
+window.setTimeout(()=>{
+enquiryDraft.href=`mailto:contact@doibledigit.in?subject=${subject}&body=${body}`;
+enquiryDraft.hidden=false;
+enquiryFeedback.dataset.state='info';
+enquiryFeedback.textContent='Your email draft is ready. Nothing has been sent yet; open the draft to review and send it.';
+enquirySubmit.disabled=false;
+enquirySubmit.removeAttribute('aria-busy');
+enquirySubmitLabel.textContent='SEND ENQUIRY';
+},120);
+});
+enquiryDraft.addEventListener('click',()=>{
+enquiryFeedback.textContent='Your email app should open with the draft. The message is not sent until you send it there; this site cannot verify delivery.';
+});
+}
